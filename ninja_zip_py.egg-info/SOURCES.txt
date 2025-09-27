@@ -1,0 +1,15 @@
+LICENSE.txt
+MANIFEST.in
+README.md
+requirements-dev.txt
+requirements.txt
+setup.py
+ninja_zip_py.egg-info/PKG-INFO
+ninja_zip_py.egg-info/SOURCES.txt
+ninja_zip_py.egg-info/dependency_links.txt
+ninja_zip_py.egg-info/entry_points.txt
+ninja_zip_py.egg-info/requires.txt
+ninja_zip_py.egg-info/top_level.txt
+ninjazippy/__init__.py
+ninjazippy/cli.py
+ninjazippy/core.py

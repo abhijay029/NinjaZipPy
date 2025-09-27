@@ -1,0 +1,42 @@
+.PHONY: help install install-dev test lint format clean build demo
+
+help:
+	@echo "NinjaZipPy - Available commands:"
+	@echo "  install     - Install the package"
+	@echo "  install-dev - Install in development mode with dev dependencies"
+	@echo "  test        - Run tests"
+	@echo "  lint        - Run linting (flake8)"
+	@echo "  format      - Format code (black)"
+	@echo "  clean       - Clean build artifacts"
+	@echo "  build       - Build distribution packages"
+	@echo "  demo        - Run functionality demo"
+
+install:
+	pip install .
+
+install-dev:
+	pip install -e .
+	pip install -r requirements-dev.txt
+
+test:
+	python demo_test.py
+	@echo "✅ Basic functionality tests passed"
+
+lint:
+	flake8 ninjazippy/ --max-line-length=88 --extend-ignore=E203,W503
+
+format:
+	black ninjazippy/ demo_test.py
+
+clean:
+	rm -rf build/
+	rm -rf dist/
+	rm -rf *.egg-info/
+	find . -type d -name __pycache__ -exec rm -rf {} +
+	find . -type f -name "*.pyc" -delete
+
+build: clean
+	python setup.py sdist bdist_wheel
+
+demo:
+	python demo_test.py
